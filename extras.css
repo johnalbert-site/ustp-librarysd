@@ -1,0 +1,140 @@
+/* =========================================
+   JAN'S LUCKY - EXTRA STYLES
+   Role-based header, order status badges, My Orders.
+   Loaded after styles.css. styles.css is not modified.
+========================================= */
+
+.nav-user {
+  color: #ffe6a0;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- status badges (shared look with admin dashboard) ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.s-pending {
+  background: #fff0c9;
+  color: #8a5a00;
+}
+
+.s-confirmed {
+  background: #dcecff;
+  color: #1c4f8f;
+}
+
+.s-preparing {
+  background: #ffe3cf;
+  color: #a64a0b;
+}
+
+.s-delivery {
+  background: #e7dcff;
+  color: #5230a6;
+}
+
+.s-completed {
+  background: #d9f3e0;
+  color: #1f6b35;
+}
+
+.s-cancelled {
+  background: #f6dcdc;
+  color: #9b1c24;
+}
+
+/* ---------- My Orders ---------- */
+
+.my-order {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.my-order-head,
+.my-order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.my-order-head b {
+  font-size: 12px;
+}
+
+.my-order small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.my-order ul {
+  margin: 10px 0;
+  padding-left: 18px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.my-order p {
+  margin: 4px 0 10px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.my-order-foot b {
+  color: var(--red);
+  font-size: 15px;
+}
+
+.cancel-order {
+  border: 0;
+  background: #ffe9e4;
+  color: #a51a23;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ---------- phones: keep account buttons reachable ---------- */
+
+@media (max-width: 650px) {
+  .header nav {
+    display: flex;
+    gap: 2px;
+  }
+
+  .header nav .nav:not(.acct),
+  .header nav .nav-user {
+    display: none;
+  }
+
+  .header .nav.acct {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .header .nav.acct.hidden {
+    display: none !important;
+  }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#570d10" />
+    <title>Customer Login | Jan's Lucky</title>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body data-role="customer">
+    <header class="topbar">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">JL</span>
+        <span>Jan's <b>Lucky</b><small>FOOD • ORDERS • RAFFLE</small></span>
+      </a>
+      <a class="back-link" href="index.html">← Back to Shop</a>
+    </header>
+
+    <main class="login-page">
+      <section class="card">
+        <!-- LOGIN -->
+        <div class="panel" id="loginPanel">
+          <span class="eyebrow">CUSTOMER ACCOUNT</span>
+          <h1>Welcome <em>back!</em></h1>
+          <p class="intro">
+            Sign in to order your favorite ulam and join our raffle.
+          </p>
+
+          <form id="loginForm" novalidate>
+            <label>
+              Email address
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </label>
+
+            <label>
+              Password
+              <div class="pw-wrap">
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="pw-toggle">SHOW</button>
+              </div>
+            </label>
+
+            <button class="button red" type="submit">
+              Login as Customer →
+            </button>
+          </form>
+
+          <div class="divider"><span>NEW HERE?</span></div>
+
+          <button class="button outline" id="showSignup" type="button">
+            Create Customer Account
+          </button>
+
+          <p class="small">
+            Customer accounts can order meals and register for the raffle.
+          </p>
+        </div>
+
+        <!-- SIGN UP -->
+        <div class="panel hidden" id="signupPanel">
+          <span class="eyebrow">CREATE YOUR ACCOUNT</span>
+          <h1>Join Jan's <em>Lucky!</em></h1>
+          <p class="intro">
+            Create an account so you can order and join the raffle.
+          </p>
+
+          <form id="signupForm" novalidate>
+            <label>
+              Full name
+              <input
+                type="text"
+                name="name"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+              />
+            </label>
+
+            <label>
+              Email address
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </label>
+
+            <label>
+              Password
+              <div class="pw-wrap">
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="At least 6 characters"
+                  autocomplete="new-password"
+                  required
+                />
+                <button type="button" class="pw-toggle">SHOW</button>
+              </div>
+            </label>
+
+            <label>
+              Confirm password
+              <input
+                type="password"
+                name="confirm"
+                placeholder="Type your password again"
+                autocomplete="new-password"
+                required
+              />
+            </label>
+
+            <button class="button red" type="submit">Create Account →</button>
+          </form>
+
+          <button class="link-button" id="showLogin" type="button">
+            ← Back to Login
+          </button>
+        </div>
+
+        <!-- ALREADY LOGGED IN -->
+        <div class="panel hidden" id="accountPanel">
+          <span class="eyebrow">ACCOUNT STATUS</span>
+          <h1>You're <em>logged in!</em></h1>
+
+          <div class="account-info">
+            <span class="account-avatar" id="accountAvatar">JL</span>
+            <div>
+              <strong id="accountName">Account Name</strong>
+              <small id="accountEmail"></small>
+            </div>
+          </div>
+
+          <button class="button red" id="accountContinue" type="button">
+            Continue to Jan's Lucky →
+          </button>
+          <button class="button outline" id="accountLogout" type="button">
+            Logout
+          </button>
+        </div>
+
+        <p class="feedback" id="feedback" role="status"></p>
+
+        <p class="small">
+          Shop owner? <a href="admin-login.html"><b>Admin login</b></a>
+        </p>
+      </section>
+    </main>
+
+    <footer>© <span id="year"></span> Jan's Lucky</footer>
+
+    <script src="login.js"></script>
+  </body>
+</html>

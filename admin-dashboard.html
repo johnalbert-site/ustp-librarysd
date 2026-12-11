@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#570d10" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Dashboard | Jan's Lucky</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">JL</span>
+        <span>Jan's <b>Lucky</b><small>ADMIN DASHBOARD</small></span>
+      </a>
+
+      <div class="top-actions">
+        <span class="who" id="whoAmI"></span>
+        <a href="index.html">View Shop</a>
+        <a href="index.html?manager=1">Shop Manager ⚙</a>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="eyebrow">OWNER TOOLS</span>
+      <h1>Admin <em>Dashboard</em></h1>
+      <p class="sub">
+        Manage orders, raffle entries, and customer accounts. Data is saved in
+        this browser (demo).
+      </p>
+
+      <section class="stats">
+        <div class="stat">
+          <span>Total orders</span><b id="statOrders">0</b>
+        </div>
+        <div class="stat"><span>Pending</span><b id="statPending">0</b></div>
+        <div class="stat">
+          <span>Completed sales</span><b id="statRevenue">₱0.00</b>
+        </div>
+        <div class="stat">
+          <span>Raffle entries</span><b id="statRaffle">0</b>
+        </div>
+        <div class="stat">
+          <span>Customers</span><b id="statCustomers">0</b>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="orders">Orders</button>
+        <button class="tab" data-tab="raffle">Raffle</button>
+        <button class="tab" data-tab="customers">Customers</button>
+      </div>
+
+      <!-- ORDERS -->
+      <section id="ordersPanel">
+        <div class="toolbar">
+          <input
+            id="orderSearch"
+            placeholder="Search by name, phone, order ID..."
+          />
+          <select id="orderFilter">
+            <option value="All">All statuses</option>
+          </select>
+          <button class="btn outline" id="exportOrders">Export CSV</button>
+        </div>
+        <div id="ordersList"></div>
+      </section>
+
+      <!-- RAFFLE -->
+      <section id="rafflePanel" class="hidden">
+        <div class="toolbar">
+          <input
+            id="raffleSearch"
+            placeholder="Search by name, barangay, contact..."
+          />
+          <button class="btn gold" id="drawWinner">🎟️ Draw Winner</button>
+          <button class="btn outline" id="exportRaffle">Export CSV</button>
+          <button class="btn danger" id="clearRaffle">Clear entries</button>
+        </div>
+
+        <div id="winnerBox"></div>
+        <p class="history" id="winnerHistory"></p>
+
+        <div id="raffleList"></div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="customersPanel" class="hidden">
+        <div class="toolbar">
+          <input id="customerSearch" placeholder="Search by name or email..." />
+        </div>
+        <div id="customersList"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
